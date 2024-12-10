@@ -40,13 +40,14 @@ public class Editor {
                     break;
 
                 case Gui.RIGHT_ARROW_KEY:
-                    if (document.get(currCursorY) == null) {
-
-                    } else if (!(currCursorX + 1 > document.get(currCursorY).collect().length())) {
+                if (document.get(currCursorY) != null) {
+                    // Ensure the cursor doesn't go beyond the current line's length
+                    if (currCursorX + 1 <= document.get(currCursorY).collect().length()) {
                         currCursorX++;
                         gui.setCursorPosition(currCursorX, currCursorY);
                     }
-                    break;
+                }
+                break;
 
                 case Gui.LEFT_ARROW_KEY:
                     if (!(currCursorX - 1 < 0)) {
@@ -83,8 +84,31 @@ public class Editor {
                     break;
                 
                 case Gui.ENTER_KEY:
-                    view.linebreak(currCursorX, currCursorY);
+                    
+                    if (document.rows() < gui.getScreenHeight()) {
+                        gui.setCursorPosition(0, currCursorY+1);
+                    }
+                    
+                    if (document.rows() + 1 < gui.getScreenHeight()) {
+                        if (currCursorX == document.get(currCursorY).collect().length()) {
+                            document.add(currCursorY + 1, null);
+                            gui.setCursorPosition(0, currCursorY++);
+                        } else if (currCursorX == 0) {
+                            document.add(currCursorY, null);
+                            gui.setCursorPosition(0, currCursorY++);
+                        } else {
+                            
+                            Rope firstPart = document.get(currCursorY).head(currCursorX);
+                            Rope secondPart = document.get(currCursorY).tail(currCursorX);
+                
+                            document.set(currCursorY, firstPart);
 
+                
+                            document.add(currCursorY + 1, secondPart);
+                
+                            gui.setCursorPosition(0, currCursorY++);
+                        }
+                    }
                     break;
 
                 default:

@@ -1,3 +1,5 @@
+import java.io.IOException;
+
 /**
  * A View of a Document
  */
@@ -26,7 +28,7 @@ public class View {
             
                 for (int j=0; j<currLineString.length(); j++) {
                     char c = currLineString.charAt(j);
-                    gui.drawCharacter(i, j, c, "WHITE", "RED");
+                    gui.drawCharacter(i, j, c, "WHITE", "BLACK");
                 }
             }
         }
@@ -63,24 +65,39 @@ public class View {
     }
 
     // insert a line break
-    public void linebreak(int xPos, int yPos) {
-        // get the head
-        // get the tail
-        // replace current rope with head
-        // add tail to beginning of next rope (if not on last line)
-        if (yPos != document.rows()) {
-            Rope firstPart = document.get(yPos).head(xPos);
-            Rope secondPart = document.get(yPos).tail(xPos);
-            document.set(yPos, firstPart);
-            document.set(yPos+1, secondPart.concat(document.get(yPos+1)));
+    public void linebreak(int xPos, int yPos) throws IOException {
+        /*
+        if (document.rows() < gui.getScreenHeight()) {
             gui.setCursorPosition(0, yPos+1);
         }
+        */
+            if (document.rows() + 1 < gui.getScreenHeight()) {
+                if (xPos == document.get(yPos).collect().length()) {
+                    document.add(yPos + 1, null);
+                    gui.setCursorPosition(0, yPos + 1);
+                } else if (xPos == 0) {
+                    document.add(yPos, null);
+                    gui.setCursorPosition(0, yPos + 1);
+                } else {
+                    
+                    Rope firstPart = document.get(yPos).head(xPos);
+                    Rope secondPart = document.get(yPos).tail(xPos);
+        
+                    document.set(yPos, document.get(yPos).head(xPos));
 
-
+        
+                    //document.add(yPos + 1, secondPart);
+        
+                    gui.setCursorPosition(xPos, yPos + 1);
+                }
+            }
+        
     }
 
     // delete a character at directly before this screen position
     public void delete() {
         // TODO - your code here
     }
+
+
 }
