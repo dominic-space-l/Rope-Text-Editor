@@ -78,7 +78,6 @@ public final class Rope {
      * Returning a leaf rope given i
      */
     public Rope ropeAt(int i) {
-        // TODO - your code here
         if (isLeaf()) {
             return this;
         } else if (i < weight) {
