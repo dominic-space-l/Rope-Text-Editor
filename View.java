@@ -10,7 +10,6 @@ public class View {
     Document document;
     Gui gui;
     public View(Document document, Gui gui) {
-        // TODO - your code here
         this.document = document;
         this.gui = gui;
     }
@@ -19,7 +18,6 @@ public class View {
      * Draw this view with the GUI
      */
     public void draw() {
-        // TODO - your code here
         int rows = document.rows();
         for (int i=0; i<rows; i++) {
             Rope currentLine = document.get(i);
@@ -36,29 +34,22 @@ public class View {
 
     // move cursor left
     public void moveLeft() {
-        // TODO - your code here
     }
 
     // move cursor right
     public void moveRight() {
-        // TODO - your code here
     }
 
     // move cursor up
     public void moveUp() {
-        // TODO - your code here
     }
 
     // move cursor down
     public void moveDown() {
-        // TODO - your code here
     }
 
     // insert a character at this screen position
     public void insert(char c, int xPos, int yPos) {
-        // insert
-        // makeWordRope
-        // set that as the new rope
         Rope r = document.get(yPos).insert(new Rope(String.valueOf(c)), xPos);
         document.set(yPos, r);
 
@@ -96,7 +87,6 @@ public class View {
 
     // delete a character at directly before this screen position
     public void delete(int xPos, int yPos) {
-        // TODO - your code here
 
     }
 

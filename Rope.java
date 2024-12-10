@@ -16,12 +16,10 @@ public final class Rope {
      * Data cannot be null and cannot be the empty string
      */
     public Rope(String data) {
-        // TODO - your code here
         this.data = data;
         this.left = null;
         this.right = null;
         this.weight = data.length();
-        //System.out.println(data + ":" + data.length());
     }
 
     /**
@@ -30,13 +28,10 @@ public final class Rope {
      * Left and right ropes cannot be null.
      */
     public Rope(Rope left, Rope right) {
-        // TODO - your code here
-        // replace these initializers
         this.data = null;
         this.left = left;
         this.right = right;
         this.weight = left.totalWeight();
-        //System.out.println("weight" + ":" + left.weight);
 
     }
 
@@ -61,7 +56,6 @@ public final class Rope {
      * both the left and right ropes
      */
     public int totalWeight() {
-        // TODO - your code here
         if (isLeaf()) {
             return data.length();
         }
@@ -100,7 +94,6 @@ public final class Rope {
      * Concatenating a null rope has no effect.
      */
     public Rope concat(Rope other) {
-        // TODO - your code here
         if (other == null) {
             return this;
         }
@@ -112,7 +105,6 @@ public final class Rope {
      * This is a convenience wrapper over the concat function.
      */
     public Rope add(String data) {
-        // TODO - your code here
         Rope r = new Rope(data);
         return this.concat(r);
     }
@@ -121,7 +113,6 @@ public final class Rope {
      * Return true if this node is a leaf node, false otherwise
      */
     public boolean isLeaf() {
-        // TODO - your code here
         if (data != null) {
             return true;
         }
@@ -132,7 +123,6 @@ public final class Rope {
      * Find the char at a particular node
      */
     public char charAt(int i) {
-        // TODO - your code here
         if (isLeaf()) {
             return data.charAt(i);
         } else if (i < weight) {
@@ -161,7 +151,6 @@ public final class Rope {
      * index 2 would return the rope "refly"
      */
     public Rope tail(int i) {
-        // TODO - your code here
         if (i == 0) {
             return this;
         }
@@ -191,7 +180,6 @@ public final class Rope {
      * index 2 would return the rope "fi"
      */
     public Rope head(int i) {
-        // TODO - your code here\
         if (i >= collect().length()) {
             return this;
         }
@@ -224,7 +212,6 @@ public final class Rope {
      * This is a wrapper around the head and tail functions.
      */
     public Rope subrope(int start, int end) {
-        // TODO - your code here
         Rope newRope = this.head(end);
         Rope newNewRope = newRope.tail(start);
         return newNewRope;
@@ -238,7 +225,6 @@ public final class Rope {
      * and it gets deleted.
      */
     public Rope delete(int i) {
-        // TODO - your code here
         if (isLeaf()) {
             if (data.length() == 1) {
                 return null;
