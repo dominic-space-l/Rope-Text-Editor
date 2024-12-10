@@ -18,10 +18,11 @@ public final class Rope {
     public Rope(String data) {
         // TODO - your code here
         // replace these initializers
-        this.data = null;
+        this.data = data;
         this.left = null;
         this.right = null;
-        this.weight = 0;
+        this.weight = data.length();
+        //System.out.println(data + ":" + data.length());
     }
 
     /**
@@ -33,9 +34,11 @@ public final class Rope {
         // TODO - your code here
         // replace these initializers
         this.data = null;
-        this.left = null;
-        this.right = null;
-        this.weight = 0;
+        this.left = left;
+        this.right = right;
+        this.weight = left.totalWeight();
+        //System.out.println("weight" + ":" + left.weight);
+
     }
 
     /**
@@ -60,7 +63,36 @@ public final class Rope {
      */
     public int totalWeight() {
         // TODO - your code here
-        return 0;
+        if (isLeaf()) {
+            return data.length();
+        }
+        int totalWeight = 0;
+        return postOrderTrav(totalWeight);
+    }
+
+    /**
+     * Post order traversal of a given rope
+     */
+    public int postOrderTrav(int totalWeight) {
+        if (isLeaf()) {
+            return (totalWeight += weight);
+
+        }
+        return left.postOrderTrav(totalWeight) + right.postOrderTrav(totalWeight);
+    }
+
+    /**
+     * Returning a leaf rope given i
+     */
+    public Rope ropeAt(int i) {
+        // TODO - your code here
+        if (isLeaf()) {
+            return this;
+        } else if (i < weight) {
+            return left.ropeAt(i);
+        } else {
+            return right.ropeAt(i - weight);
+        }
     }
 
     /**
@@ -70,7 +102,10 @@ public final class Rope {
      */
     public Rope concat(Rope other) {
         // TODO - your code here
-        return null;
+        if (other == null) {
+            return this;
+        }
+        return new Rope(this, other);
     }
 
     /**
@@ -79,7 +114,8 @@ public final class Rope {
      */
     public Rope add(String data) {
         // TODO - your code here
-        return null;
+        Rope r = new Rope(data);
+        return this.concat(r);
     }
 
     /**
@@ -87,6 +123,9 @@ public final class Rope {
      */
     public boolean isLeaf() {
         // TODO - your code here
+        if (data != null) {
+            return true;
+        }
         return false;
     }
 
@@ -95,7 +134,13 @@ public final class Rope {
      */
     public char charAt(int i) {
         // TODO - your code here
-        return 'x';
+        if (isLeaf()) {
+            return data.charAt(i);
+        } else if (i < weight) {
+            return left.charAt(i);
+        } else {
+            return right.charAt(i - weight);
+        }
     }
 
     /**
@@ -103,8 +148,12 @@ public final class Rope {
      * from left and right ropes.
      */
     public String collect() {
-        // TODO - your code here
-        return "";
+        if (isLeaf()) {
+            return data;
+        } else {
+            return left.collect() + right.collect();
+        }
+
     }
 
     /**
@@ -114,7 +163,27 @@ public final class Rope {
      */
     public Rope tail(int i) {
         // TODO - your code here
-        return null;
+        if (i == 0) {
+            return this;
+        }
+
+        if (isLeaf()) {
+            String collectLeaf = collect();
+            if (i >= collectLeaf.length()) {
+                return null;
+            }
+            if (i == 0) {
+                return this;
+            }
+            return new Rope(collectLeaf.substring(i));
+
+        } else if (left != null && i < weight) {
+
+            return ((left.tail(i)).concat(right));
+
+        } else {
+            return (right.tail(i - weight));
+        }
     }
 
     /**
@@ -123,8 +192,32 @@ public final class Rope {
      * index 2 would return the rope "fi"
      */
     public Rope head(int i) {
-        // TODO - your code here
-        return null;
+        // TODO - your code here\
+        if (i >= collect().length()) {
+            return this;
+        }
+
+        if (i == 0) {
+            return null;
+        }
+
+        if (isLeaf()) {
+            String collectLeaf = collect();
+            if (i == 0) {
+                return null;
+            }
+            if (i >= collect().length()) {
+                return this;
+            }
+            return new Rope(collectLeaf.substring(0, i));
+
+        } else if (left != null && i < weight) {
+
+            return ((left.head(i)));
+
+        } else {
+            return left.head(i).concat(right.head(i - weight));
+        }
     }
 
     /**
@@ -133,7 +226,9 @@ public final class Rope {
      */
     public Rope subrope(int start, int end) {
         // TODO - your code here
-        return null;
+        Rope newRope = this.head(end);
+        Rope newNewRope = newRope.tail(start);
+        return newNewRope;
     }
 
     /**
@@ -145,22 +240,76 @@ public final class Rope {
      */
     public Rope delete(int i) {
         // TODO - your code here
-        return null;
+        if (isLeaf()) {
+            if (data.length() == 1) {
+                return null;
+            } else {
+                String newData = data;
+                StringBuilder b = new StringBuilder(newData);
+                b.deleteCharAt(i);
+                return new Rope(b.toString());
+            }
+
+        } else if (left != null && i < weight) {
+            return ((left.delete(i)).concat(right));
+
+        } else {
+            return left.concat(right.delete(i - weight));
+        }
     }
 
     /**
      * Insert a rope at index i
      */
     public Rope insert(Rope other, int i) {
-        // TODO - your code here
-        return null;
+        if (isLeaf()) {
+            if (i == weight) {
+                return this.concat(other);
+            } else if (i == 0) {
+                return other.concat(this);
+            } else {
+                return (this.head(i).concat(other)).concat(this.tail(i));
+            }
+
+        } else if (left != null && i <= weight) {
+            return ((left.insert(other, i)).concat(right));
+
+        } else {
+            return left.concat(right.insert(other, i - weight));
+        }
+
     }
 
     /**
      * Reduce the rope to its most space efficient form
      */
     public Rope reduce() {
-        // TODO - your code here
-        return null;
+        HashMap<String, Rope> map = new HashMap<String, Rope>();
+        return reduceHelper(this, map);
+    }
+
+    public Rope reduceHelper(Rope rope, HashMap<String, Rope> map) {
+        if (rope.isLeaf()) {
+
+            if (!map.containsKey(rope.data)) {
+                map.put(rope.data, rope);
+                return rope;
+            } else {
+                return map.get(rope.data);
+            }
+        }
+        return reduceHelper(rope.left, map).concat(reduceHelper(rope.right, map));
+    }
+    
+    public static void main(String[] args) {
+        Rope left = new Rope("firefly"); //firefly
+        Rope right = new Rope("serenity"); //serenity
+        Rope rope = new Rope(left, right);
+        Rope moreRope = new Rope("Whedon"); //Whedon
+        Rope result = new Rope(rope, moreRope);
+        Rope n = new Rope("LFMAO");
+        System.out.println(result.insert(n, 21).collect());
+        //System.out.println(result.reduce().collect());
+
     }
 }

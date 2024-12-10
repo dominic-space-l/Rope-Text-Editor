@@ -1,0 +1,9 @@
+{
+    "java.project.sourcePaths": [
+        ".",
+        "Test"
+    ],
+    "java.project.referencedLibraries": [
+        "lanterna-3.0.1.jar"
+    ]
+}

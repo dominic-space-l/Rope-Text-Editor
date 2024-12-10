@@ -38,10 +38,10 @@ public class RopeTest {
      *  firefly    serenity
      */
     static Rope createTestRope() {
-        Rope left = new Rope(testdata1);
-        Rope right = new Rope(testdata2);
+        Rope left = new Rope(testdata1); //firefly
+        Rope right = new Rope(testdata2); //serenity
         Rope rope = new Rope(left, right);
-        Rope moreRope = new Rope(testdata3);
+        Rope moreRope = new Rope(testdata3); //Whedon
         Rope result = new Rope(rope, moreRope);
         assertEquals(result.weight,
             testdata1.length() + testdata2.length());

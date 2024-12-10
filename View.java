@@ -5,8 +5,12 @@ public class View {
     /**
      * Create a view
      */
+    Document document;
+    Gui gui;
     public View(Document document, Gui gui) {
         // TODO - your code here
+        this.document = document;
+        this.gui = gui;
     }
 
     /**
@@ -14,6 +18,18 @@ public class View {
      */
     public void draw() {
         // TODO - your code here
+        int rows = document.rows();
+        for (int i=0; i<rows; i++) {
+            Rope currentLine = document.get(i);
+            if (currentLine != null) {
+                String currLineString = currentLine.collect();
+            
+                for (int j=0; j<currLineString.length(); j++) {
+                    char c = currLineString.charAt(j);
+                    gui.drawCharacter(i, j, c, "WHITE", "RED");
+                }
+            }
+        }
     }
 
     // move cursor left
@@ -37,13 +53,30 @@ public class View {
     }
 
     // insert a character at this screen position
-    public void insert(char c) {
-        // TODO - your code here
+    public void insert(char c, int xPos, int yPos) {
+        // insert
+        // makeWordRope
+        // set that as the new rope
+        Rope r = document.get(yPos).insert(new Rope(String.valueOf(c)), xPos);
+        document.set(yPos, r);
+
     }
 
     // insert a line break
-    public void linebreak() {
-        // TODO - your code here
+    public void linebreak(int xPos, int yPos) {
+        // get the head
+        // get the tail
+        // replace current rope with head
+        // add tail to beginning of next rope (if not on last line)
+        if (yPos != document.rows()) {
+            Rope firstPart = document.get(yPos).head(xPos);
+            Rope secondPart = document.get(yPos).tail(xPos);
+            document.set(yPos, firstPart);
+            document.set(yPos+1, secondPart.concat(document.get(yPos+1)));
+            gui.setCursorPosition(0, yPos+1);
+        }
+
+
     }
 
     // delete a character at directly before this screen position

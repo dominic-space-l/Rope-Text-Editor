@@ -1,8 +1,12 @@
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Scanner;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.util.Scanner;
+
+
 
 
 /**
@@ -19,20 +23,31 @@ public class Document {
      */
     public Document() {
         // TODO - your code here
+        ropes = new ArrayList<Rope>();
     }
 
-    /**
+    /*
      * Read a file into the document
+     * @throws IOException 
      */
-    public boolean read(InputStream is) {
+    public boolean read(InputStream is) throws IOException {
         // TODO - your code here
+        BufferedReader reader = new BufferedReader(new InputStreamReader(is));
+        String line;
+
+        while ((line = reader.readLine()) != null) {
+            Rope r = makeWordRope(line);
+            add(r);
+        }
+        reader.close();
+
+        add(null);
         return true;
     }
 
     /**
      * Create a rope made up of words from a string by concatenating
      * words from the string. Return null on an empty string.
-     *
      * E.g a string "Fee fi" will result in a rope like this:
      *                    +
      *               ------------
@@ -44,7 +59,34 @@ public class Document {
      */
     public Rope makeWordRope(String line) {
         // TODO - your code here
-        return null;
+        if (line.length() == 0) {
+            return null;
+        }
+        ArrayList<String> arr = new ArrayList<String>();
+        StringBuilder b = new StringBuilder();
+        // "Fee fi"
+        for (char c : line.toCharArray()) {
+
+            if (Character.isWhitespace(c)) {
+                if (b.length() > 0) {
+                    arr.add(b.toString());
+                    b.setLength(0);
+                }
+                arr.add(" ");
+            } else {
+                b.append(c);
+            }
+        }
+        if (b.length() > 0) {
+            arr.add(b.toString());
+        }
+
+        Rope r = new Rope(arr.get(0));
+
+        for (int i = 1; i < arr.size(); i++) {
+            r = r.add(arr.get(i));
+        }
+        return r;
     }
 
     /**
@@ -57,16 +99,19 @@ public class Document {
             if (rope != null) {
                 line = rope.collect();
             }
-            System.out.println((i+1) + ":" + line);
+            System.out.println((i + 1) + ":" + line);
         }
     }
 
     /**
-     * Output the document to a file
+     * Outputs the document to the specified output stream.
+     *
+     * @throws IOException If an I/O error occurs during writing.
      */
-    public boolean write(OutputStream os) {
+    public boolean write(OutputStream os) throws IOException {
         // TODO - your code here
-        return false;
+        os.write(collect().getBytes());
+        return true;
     }
 
     /**
@@ -74,7 +119,16 @@ public class Document {
      */
     public String collect() {
         // TODO - your code here
-        return "";
+        String totalString = "";
+        for (int i = 0; i < ropes.size(); i++) {
+            if (ropes.get(i) != null) {
+                totalString += ropes.get(i).collect();
+            }
+            if (i != ropes.size() - 1) {
+                totalString += "\n";
+            }
+        }
+        return totalString;
     }
 
     /**
@@ -82,7 +136,7 @@ public class Document {
      */
     public int rows() {
         // TODO - your code here
-        return 0;
+        return ropes.size();
     }
 
     /**
@@ -90,7 +144,7 @@ public class Document {
      */
     public Rope get(int i) {
         // TODO - your code here
-        return null;
+        return ropes.get(i);
     }
 
     /**
@@ -98,6 +152,7 @@ public class Document {
      */
     public void set(int i, Rope rope) {
         // TODO - your code here
+        ropes.set(i, rope);
     }
 
     /**
@@ -105,13 +160,7 @@ public class Document {
      */
     public void add(Rope rope) {
         // TODO - your code here
-    }
-
-    /**
-     * Delete row i in the document
-     */
-    public void delete(int i) {
-        // TODO - your code here
+        ropes.add(rope);
     }
 
     /**
@@ -119,5 +168,18 @@ public class Document {
      */
     public void add(int i, Rope rope) {
         // TODO - your code here
+        ropes.add(i, rope);
+    }
+
+    /**
+     * Delete row i in the document
+     */
+    public void delete(int i) {
+        // TODO - your code here
+        ropes.remove(i);
+    }
+
+    public static void main(String[] args) {
+
     }
 }
