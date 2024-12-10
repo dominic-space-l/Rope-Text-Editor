@@ -17,7 +17,6 @@ public final class Rope {
      */
     public Rope(String data) {
         // TODO - your code here
-        // replace these initializers
         this.data = data;
         this.left = null;
         this.right = null;
@@ -301,15 +300,4 @@ public final class Rope {
         return reduceHelper(rope.left, map).concat(reduceHelper(rope.right, map));
     }
     
-    public static void main(String[] args) {
-        Rope left = new Rope("firefly"); //firefly
-        Rope right = new Rope("serenity"); //serenity
-        Rope rope = new Rope(left, right);
-        Rope moreRope = new Rope("Whedon"); //Whedon
-        Rope result = new Rope(rope, moreRope);
-        Rope n = new Rope("LFMAO");
-        System.out.println(result.insert(n, 21).collect());
-        //System.out.println(result.reduce().collect());
-
-    }
 }

@@ -95,9 +95,9 @@ public class View {
     }
 
     // delete a character at directly before this screen position
-    public void delete() {
+    public void delete(int xPos, int yPos) {
         // TODO - your code here
-    }
 
+    }
 
 }

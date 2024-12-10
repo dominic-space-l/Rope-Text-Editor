@@ -179,7 +179,5 @@ public class Document {
         ropes.remove(i);
     }
 
-    public static void main(String[] args) {
 
-    }
 }
