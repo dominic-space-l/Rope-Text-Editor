@@ -110,7 +110,9 @@ public class Editor {
                         }
                     }
                     break;
-
+                case Gui.BACKSPACE_KEY:
+                    view.delete(currCursorX, currCursorY);
+                    break;
                 default:
                     if (gui.isPrintable(c)) {
                         view.insert(c, currCursorX, currCursorY);
@@ -123,22 +125,15 @@ public class Editor {
                 }
             }
             
-            try (FileOutputStream fos = new FileOutputStream(args[0])) {
-                document.write(fos);  // This will write the document to the file
-                System.out.println("Document saved to out.txt");
-            } catch (IOException e) {
-                System.out.println("Error writing file: " + e.getMessage());
-                e.printStackTrace();
-            }
+            FileOutputStream fos = new FileOutputStream("out.txt");
+            document.write(fos); 
+            
             
         } catch (Exception e) {
-            // An exception occured. Stope the GUI and print the message, then exit
-            // with an error code. We need to stop the GUI first so that 
-            // the error can be printed out correctly
+
             gui.stop();
             System.out.println("\n" + e);
             e.printStackTrace();
-            System.exit(1);
         }
 
         // Clean exit -- stop the GUI

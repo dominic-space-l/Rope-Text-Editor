@@ -50,44 +50,31 @@ public class View {
 
     // insert a character at this screen position
     public void insert(char c, int xPos, int yPos) {
-        Rope r = document.get(yPos).insert(new Rope(String.valueOf(c)), xPos);
-        document.set(yPos, r);
+        if (!(document.collect().length() == 0)) {
+            Rope r = document.get(yPos).insert(new Rope(String.valueOf(c)), xPos);
+            document.set(yPos, r);
+        } else {
+            document.add(new Rope(String.valueOf(c)));
+        }
 
     }
 
     // insert a line break
     public void linebreak(int xPos, int yPos) throws IOException {
-        /*
-        if (document.rows() < gui.getScreenHeight()) {
-            gui.setCursorPosition(0, yPos+1);
-        }
-        */
-            if (document.rows() + 1 < gui.getScreenHeight()) {
-                if (xPos == document.get(yPos).collect().length()) {
-                    document.add(yPos + 1, null);
-                    gui.setCursorPosition(0, yPos + 1);
-                } else if (xPos == 0) {
-                    document.add(yPos, null);
-                    gui.setCursorPosition(0, yPos + 1);
-                } else {
-                    
-                    Rope firstPart = document.get(yPos).head(xPos);
-                    Rope secondPart = document.get(yPos).tail(xPos);
-        
-                    document.set(yPos, document.get(yPos).head(xPos));
 
-        
-                    //document.add(yPos + 1, secondPart);
-        
-                    gui.setCursorPosition(xPos, yPos + 1);
-                }
-            }
-        
     }
 
     // delete a character at directly before this screen position
     public void delete(int xPos, int yPos) {
+        if (xPos == 0) {
+            if (document.get(yPos) == null) {
 
+            } else {
+
+            }
+        } else {
+            document.set(yPos, document.get(yPos).delete(xPos - 1));
+            gui.setCursorPosition(xPos - 1, yPos);
+        }
     }
-
 }
